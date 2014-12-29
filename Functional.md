@@ -63,6 +63,27 @@ F(gen()).toArray();
 // Output is [1, 2, 3]
 ```
 
+## Iterable.concat()
+`lazy`
+
+Concatenates two or more *F.Iterable* instances into a single *F.Iterable* instance.
+
+**Usage**
+<pre>
+F(...).concat(&lt;iterable&gt;...)
+</pre>
+
+* **iterables** - a single instance of *F.Iterable* o be concatenated to the original iterable. An unlimited number of iterables can be passes as parameters.
+* **return** - a new lazy instance of *F.Iterable* with the elements from all input iterables concatenated.
+  
+**Examples**
+
+```JavaScript
+F([1, 2, 3]).concat([4,5]).concat(F([6,7,8]), [9, 10]).toArray();
+// Output is [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+```
+
 ## Iterable.toMap()
 `eager`
 
