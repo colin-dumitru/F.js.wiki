@@ -36,7 +36,53 @@ F(gen()).toArray();
 F(document.getElementsByTagName("a")).toArray()
 ```
 
-## Iterable.map 
+## Iterable.toArray()
+`eager`
+
+Collects all elements from an Iterable into a JavaScript array object.
+
+**Usage**
+<pre>
+F(...).toArray()
+</pre>
+
+* **return** - a plain JavaScript array which contains all elements from the calling iterable.
+  
+**Examples**
+
+```JavaScript
+F([1, 2, 3]).toArray();
+// Output is [1, 2, 3]
+
+function *gen() {
+	yield 1;
+	yield 2;
+	yield 3;
+}
+F(gen()).toArray();
+// Output is [1, 2, 3]
+```
+
+## Iterable.toMap()
+`eager`
+
+Converts a list of pairs to a map (regular JavaScript object) where the key is the first element of the pair and the value is the second element of the pair.
+
+**Usage**
+<pre>
+F(...).toMap()
+</pre>
+
+* **return** - the list of pairs converted to a plain object.
+  
+**Examples**
+
+```JavaScript
+F([["A", 1], ["B", 2]]).toMap();
+// Output is {A:1, B:2}
+```
+
+## Iterable.map()
 `lazy`
 
 Converts all elements of an input iterable by applying an input unary function.
@@ -52,16 +98,16 @@ F(...).map(&lt;unary function&gt;)
 **Examples**
 
 ```JavaScript
-// Output is [2, 4, 6]
 F([1, 2, 3]).map(function(x) {
 	return x * 2;
 }).toArray();
+// Output is [2, 4, 6]
 
-// Output is [4, 4, 5]
 F(["John", "Mike", "Colin"]).map(x => x.length).toArray();
+// Output is [4, 4, 5]
 ```
 
-## Iterable.filter 
+## Iterable.filter()
 `lazy`
 
 Drops all elements from the input iterable which do not pass the given predicate.
@@ -77,11 +123,11 @@ F(...).filter(&lt;predicate&gt;)
 **Examples**
 
 ```JavaScript
-// Output is [2, 4]
 F([1, 2, 3, 4]).filter(function(x) {
 	return x % 2 == 0;
 }).toArray();
+// Output is [2, 4]
 
-// Output is ["Colin"]
 F(["John", "Mike", "Colin"]).filter(x => x.length == 5).toArray();
+// Output is ["Colin"]
 ```
