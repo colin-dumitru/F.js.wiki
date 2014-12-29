@@ -309,3 +309,77 @@ F([2, 4, 1, 4, 5]).dropWhile(x => x % 2 == 0).toArray()
 F(["John", "Mike", "Colin"]).dropWhile(x => x.length < 10).toArray()
 // Output is []
 ```
+
+## Iterable.fold()
+`eager`
+
+Reduces an entire iterrable to a single value, by continuously applying a binary function on all elements. 
+
+This method takes two forms, depending on the number of parameters which are passed. If only a single parameter is given (the reduce function), then this method first applies the binary function on the first two elements of the iterable, and the resulting value is then passed as the “right” parameter to subsequent calls.
+
+If a second argument is given (the starting value) then the first binary call is made with the first element of the iterable and the second argument to the “reduce” function.
+
+**Usage**
+<pre>
+F(...).fold(&lt;function&gt; [, &lt;starting value&gt;])
+</pre>
+
+* **function** - the binary reduce function.
+* **starting value** - starting value for the reduce operation. Can be omitted.
+* **return** - the final return value of the reduce function.
+  
+**Examples**
+
+```JavaScript
+F([1, 2, 3, 4]).fold((x, y) => x + y)
+// Output is 10
+
+F(["John", "Mike", "Colin"]).fold((x, y) => x + " " + y, "My brothers are:")
+// Output is "My brothers are: John Mike Colin"
+```
+
+## Iterable.foreach()
+`eager`
+
+Applied the given callback on all elements of the input iterable.
+
+**Usage**
+<pre>
+F(...).foreach(&lt;callback&gt;)
+</pre>
+
+* **callback** - the unary function which will be called for every element of the iterable. The first argument is the current element, the second argument is the elements index into the iterable, and the third argument is a boolean flag which signals if there are no more elements to iterate over.
+* **return** - undefined
+  
+**Examples**
+
+```JavaScript
+var sum = 0,
+	count = 0;
+
+F([1, 2, 3, 4]).foreach(function(elem) {
+	sum += elem;
+	count++;
+})
+console.log(sum / count);
+// Output is 2.5
+```
+
+## Iterable.reverse()
+`eager`
+
+Reverses the elements of an iterable. The resulting value is still an iterable.
+
+**Usage**
+<pre>
+F(...).reverse()
+</pre>
+
+* **return** - a new iterable instance with the elements from the original iterable in reverse order.
+  
+**Examples**
+
+```JavaScript
+F([1, 2, 3, 4]).reverse().toArray();
+// Output is 2.5
+```
