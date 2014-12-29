@@ -176,3 +176,47 @@ F(["Red", "Blue", "Green"]).zip(F(["#F00", "#0F0", "#00F"])).toArray()
 // Output is [["Red","#F00"],["Blue","#0F0"],["Green","#00F"]]
 
 ```
+
+## Iterable.flatten()
+`lazy`
+
+Converts an iterable of iterables into a single iterable containing all elements one level deep from the original iterable.
+
+**Usage**
+<pre>
+F(...).flatten()
+</pre>
+
+* **return** - a single iterable will all the one-level-deep elements from the original iterable concatenated
+  
+**Examples**
+
+```JavaScript
+F([[1, 2, 3], ["John"], [4, 5]]).flatten().toArray()
+// [1,2,3,"John",4,5]
+
+F([
+	F(["Also"]), ["Works", "on"], F(["Iterables"])
+]).flatten().toArray()
+// Output is ["Also","Works","on","Iterables"]
+```
+
+## Iterable.partition()
+`eager`
+
+Splits an input iterable using a boolean function, which is applied on each member of the original iterable. If the method returns true, then the element is put into the first array, otherwise it is put into the second array.
+
+**Usage**
+<pre>
+F(...).partition(&lt;predicate&gt;)
+</pre>
+
+* **predicate** - input predicate used to split elements into two seprate groups
+* **return** - a pair of arrays, where the first arrays contains elements which satisfy the predicate, and the second array element which fail the predicate.
+  
+**Examples**
+
+```JavaScript
+F(["John", "Mike", 1, 2, "Colin", 3]).partition(x => x.length)
+// [["John","Mike","Colin"],[1,2,3]]
+```
