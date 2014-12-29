@@ -218,5 +218,94 @@ F(...).partition(&lt;predicate&gt;)
 
 ```JavaScript
 F(["John", "Mike", 1, 2, "Colin", 3]).partition(x => x.length)
-// [["John","Mike","Colin"],[1,2,3]]
+// Output is [["John","Mike","Colin"],[1,2,3]]
+```
+
+## Iterable.find()
+`eager`
+
+Finds the first element which matches the given predicate.
+
+**Usage**
+<pre>
+F(...).find(&lt;predicate&gt;)
+</pre>
+
+* **predicate** - input predicate used to match element.
+* **return** - the first element which matches the given predicate, or *undefined* if no elements are valid.
+  
+**Examples**
+
+```JavaScript
+F(["John", "Mike", "Colin"]).find(x => x.length == 5)
+// Output is "Colin"
+
+F([1, 3, 5]).find(x => x % 2 == 0)
+// Output is undefined
+```
+
+## Iterable.findIndex()
+`eager`
+
+Returns the index of the first element which matches the given predicate.
+
+**Usage**
+<pre>
+F(...).findIndex(&lt;predicate&gt;)
+</pre>
+
+* **predicate** - input predicate used to match elements.
+* **return** - the index of first element which matches the given predicate, or *-1* if no elements are valid.
+  
+**Examples**
+
+```JavaScript
+F(["John", "Mike", "Colin"]).findIndex(x => x.length == 5)
+// Output is 2
+
+F([1, 3, 5]).findIndex(x => x % 2 == 0)
+// Output is -1
+```
+
+## Iterable.drop()
+`eager`
+
+Drops a fixed number of elements from the begining of the iterable.
+
+**Usage**
+<pre>
+F(...).drop(&lt;count&gt;)
+</pre>
+
+* **count** - the number of elements to drop. If the count is greater than the number of elements the iterable contains, then an empty iterable is returned.
+* **return** - the same iterable instance, without the first &lt;count&gt; elements.
+  
+**Examples**
+
+```JavaScript
+F([1, 2, 3, 4, 5]).drop(2).toArray()
+// Output is [3, 4, 5]
+```
+
+## Iterable.dropWhile()
+`eager`
+
+Drops elements from the begining of an iterable until the given predicate is no longer satisfied.
+
+**Usage**
+<pre>
+F(...).dropWhile(&lt;predicate&gt;)
+</pre>
+
+* **predicate** - the predicate used to match elements.
+* **return** - the same iterable instance, without the first elements which match the given predicate.
+  
+**Examples**
+
+```JavaScript
+F([2, 4, 1, 4, 5]).dropWhile(x => x % 2 == 0).toArray()
+// Output is [1, 4, 5]
+
+F(["John", "Mike", "Colin"]).dropWhile(x => x.length < 10).toArray()
+// Output is []
 ```
