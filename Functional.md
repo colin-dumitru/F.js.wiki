@@ -73,7 +73,7 @@ Concatenates two or more *F.Iterable* instances into a single *F.Iterable* insta
 F(...).concat(&lt;iterable&gt;...)
 </pre>
 
-* **iterables** - a single instance of *F.Iterable* o be concatenated to the original iterable. An unlimited number of iterables can be passes as parameters.
+* **iterables** - a single instance of *F.Iterable* o be concatenated to the original iterable. An unlimited number of iterables can be passes as parameters. If the object is not an instance of *F.Iterable*, then it will be converted automatically (as long as it's an instance of one of the supported types).
 * **return** - a new lazy instance of *F.Iterable* with the elements from all input iterables concatenated.
   
 **Examples**
