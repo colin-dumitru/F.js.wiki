@@ -152,3 +152,27 @@ F([1, 2, 3, 4]).filter(function(x) {
 F(["John", "Mike", "Colin"]).filter(x => x.length == 5).toArray();
 // Output is ["Colin"]
 ```
+
+## Iterable.zip()
+`lazy`
+
+Aggregates two separate iterables, into a single iterable of pairs. It puts the first elements of both input arrays input a single output pair, the second elements of both input arrays into another pair, and so on.
+
+**Usage**
+<pre>
+F(...).zip(&lt;iterable&gt;)
+</pre>
+
+* **iterable** - a second iterable instance from which the second element of all pairs will be extracted.
+* **return** - an iterable of pairs
+  
+**Examples**
+
+```JavaScript
+F(["John", "Mike", "Colin"]).zip([1, 2, 3]).toArray()
+// Output is [["John",1],["Mike",2],["Colin",3]]
+
+F(["Red", "Blue", "Green"]).zip(F(["#F00", "#0F0", "#00F"])).toArray()
+// Output is [["Red","#F00"],["Blue","#0F0"],["Green","#00F"]]
+
+```
