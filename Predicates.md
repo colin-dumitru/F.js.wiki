@@ -214,3 +214,41 @@ P.hasProperty("parent", "child")({
 })
 // Output is false
 ```
+
+## P.equalTo()
+`static`
+
+Creates a new predicate which evaluates to true if both the input object and the evaluated object are equal (weak equals)
+
+**Usage**
+<pre>
+P.equalTo
+</pre>
+
+**Examples**
+
+```JavaScript
+F([1, true, "1", false])
+	.filter(P.equalTo(1))
+	.toArray()
+// Output is [1, true, "1"]
+```
+
+## P.strongEqualTo()
+`static`
+
+Creates a new predicate which evaluates to true if both the input object and the evaluated object are equal (strong equals).
+
+**Usage**
+<pre>
+P.strongEqualTo
+</pre>
+
+**Examples**
+
+```JavaScript
+F([1, true, "1", false])
+	.filter(P.strongEqualTo(1))
+	.toArray()
+// Output is [1]
+```
