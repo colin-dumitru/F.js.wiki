@@ -183,3 +183,34 @@ P.hasProperty("parent", "child")({
 })
 // Output is false
 ```
+
+## P.in()
+`creates new predicate`
+
+Creates a new predicate which evaluates to true if the evaluated object is inside the input array.
+
+*Note*: the input list given to the `in()` method must be converted to an array. The `indexOf` method on the input array is used to verify if the evaluated object is contained.
+
+**Usage**
+<pre>
+P.in(&lt;array;gt&)
+</pre>
+
+* **array** - the input array used to verify if an object is include inside.
+* **return** - a new predicate instance.
+
+**Examples**
+
+```JavaScript
+F([1, 2, 1, 4])
+	.filter(P.in([1, 4]))
+	.toArray()
+// Output is [1, 1, 4]
+
+P.hasProperty("parent", "child")({
+	parent: {
+		uncle: 1
+	}
+})
+// Output is false
+```
