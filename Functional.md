@@ -268,9 +268,9 @@ F([1, 3, 5]).findIndex(x => x % 2 == 0)
 ```
 
 ## Iterable.drop()
-`eager`
+`lazy`
 
-Drops a fixed number of elements from the begining of the iterable.
+Drops a fixed number of elements from the beginning of the iterable.
 
 **Usage**
 <pre>
@@ -278,7 +278,7 @@ F(...).drop(&lt;count&gt;)
 </pre>
 
 * **count** - the number of elements to drop. If the count is greater than the number of elements the iterable contains, then an empty iterable is returned.
-* **return** - the same iterable instance, without the first &lt;count&gt; elements.
+* **return** - a new lazy iterable instance, without the first &lt;count&gt; elements.
   
 **Examples**
 
