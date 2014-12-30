@@ -284,3 +284,34 @@ F([new p("John"), 1, 2, new p("Colin"), 3])
       .toArray()
 // Output is { name: "John" }, { name: "Colin" }
 ```
+
+## P.on()
+`cretes new predicate`
+
+Evaluates a predicate on a nested-property of each evaluated objects.
+
+**Usage**
+<pre>
+P.on(&lt;property;gt&..., &lt;pred;gt&)
+</pre>
+
+* **property** - a string value representing the property to extract. Can be repeated for nested properties.
+* **pred** - the predicate to run against the nested properties.
+* **return** - a new predicate instance.
+
+**Examples**
+
+```JavaScript
+var people = [{
+      name: "John"
+    }, {
+      name: "Colin"
+    }, {
+      nickname: "Dave"
+    }];
+
+  F(people)
+      .filter(P.on("name", "length", P.equalTo(5)))
+      .toArray();
+// Output is [{name: "Colin"}]
+```
