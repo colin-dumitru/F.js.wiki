@@ -288,9 +288,9 @@ F([1, 2, 3, 4, 5]).drop(2).toArray()
 ```
 
 ## Iterable.dropWhile()
-`eager`
+`lazy`
 
-Drops elements from the begining of an iterable until the given predicate is no longer satisfied.
+Drops elements from the beginning of an iterable until the given predicate is no longer satisfied.
 
 **Usage**
 <pre>
@@ -298,7 +298,7 @@ F(...).dropWhile(&lt;predicate&gt;)
 </pre>
 
 * **predicate** - the predicate used to match elements.
-* **return** - the same iterable instance, without the first elements which match the given predicate.
+* **return** - a new lazy iterable instance, without the first elements which match the given predicate.
   
 **Examples**
 
