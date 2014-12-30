@@ -1,1 +1,156 @@
-# TODO
+Predicates are nothing more than unary functions which return a boolean value. The helper methods inside the global `P` object were created to compose or alter the functionality of these predicates. They can either be static predicates (which can be used as-is) or they create new instances based on the input parameter. 
+
+## P.and()
+`creates new predicate`
+
+Returns a new compound predicate which evaluates to true IFF *all* input predicates evaluate to true for the same arguments.
+
+**Usage**
+<pre>
+P.and(&lt;predicate;gt;...)
+</pre>
+
+* **predicate** - an unary predicate. Parameter can be repeated as many times as needed.
+* **return** - a new compound predicate which evaluates to true if all input predicates evaluate to true.
+  
+**Examples**
+
+```JavaScript
+F([1, 2, 3, 4]).filter(
+	P.and(
+		x => x % 2 == 0,
+		x => x > 2
+	)
+).toArray();
+// Output is [4]
+```
+
+## P.or()
+`creates new predicate`
+
+Returns a new compound predicate which evaluates to true IFF *any* input predicates evaluate to true for the same arguments.
+
+**Usage**
+<pre>
+P.or(&lt;predicate;gt;...)
+</pre>
+
+* **predicate** - an unary predicate. Parameter can be repeated as many times as needed.
+* **return** - a new compound predicate which evaluates to true if *any* input predicates evaluate to true.
+  
+**Examples**
+
+```JavaScript
+F([1, 2, 3, 4]).filter(
+	P.or(
+		x => x % 2 == 0,
+		x => x > 2
+	)
+).toArray();
+// Output is [2, 3, 4]
+```
+
+## P.not()
+`creates new predicate`
+
+Returns a new predicate which negates the input predicate.
+
+**Usage**
+<pre>
+P.not(&lt;predicate;gt;)
+</pre>
+
+* **predicate** - an unary predicate which will be negated.
+* **return** - a new predicate which negates the input predicate.
+  
+**Examples**
+
+```JavaScript
+F([1, 2, 3, 4]).filter(
+	P.not(
+		x => x % 2 == 0
+	)
+).toArray();
+// Output is [1, 3]
+```
+
+## P.alwaysTrue
+`static`
+
+Static predicate which always evaluates to true.
+
+**Usage**
+<pre>
+P.alwaysTrue
+</pre>
+
+**Examples**
+
+```JavaScript
+F([1, 2, 3, 4]).filter(
+	P.alwaysTrue
+).toArray();
+// Output is [1, 2, 3, 4]
+```
+
+## P.alwaysFalse
+`static`
+
+Static predicate which always evaluates to false.
+
+**Usage**
+<pre>
+P.alwaysFalse
+</pre>
+
+**Examples**
+
+```JavaScript
+F([1, 2, 3, 4]).filter(
+	P.alwaysFalse
+).toArray();
+// Output is []
+```
+
+## P.isNull
+`static`
+
+Static predicate which evaluates to true IFF the input parameter is `null` or `undefined`. 
+
+*Note:* the weak equality operator is used (`==`).
+
+**Usage**
+<pre>
+P.isNull
+</pre>
+
+**Examples**
+
+```JavaScript
+F([1, 2, null, 3, 4]).filter(
+	P.isNull
+).toArray();
+// Output is [ null ]
+```
+
+## P.notNull
+`static`
+
+Static predicate which evaluates to true IFF the input parameter is *not* `null` or `undefined`. 
+
+*Note:* the weak unquality operator is used (`!=`).
+
+**Usage**
+<pre>
+P.notNull
+</pre>
+
+**Examples**
+
+```JavaScript
+F([1, 2, null, 3, 4]).filter(
+	P.notNull
+).toArray();
+// Output is [1, 2, 3, 4]
+```
+
