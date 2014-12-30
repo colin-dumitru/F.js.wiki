@@ -216,14 +216,17 @@ P.hasProperty("parent", "child")({
 ```
 
 ## P.equalTo()
-`static`
+`creates new predicate`
 
 Creates a new predicate which evaluates to true if both the input object and the evaluated object are equal (weak equals)
 
 **Usage**
 <pre>
-P.equalTo
+P.equalTo(&lt;object to check&gt;)
 </pre>
+
+* **object to check** - object to check against for equality.
+* **return** - a new predicate instance.
 
 **Examples**
 
@@ -235,14 +238,17 @@ F([1, true, "1", false])
 ```
 
 ## P.strongEqualTo()
-`static`
+`creates new predicate`
 
 Creates a new predicate which evaluates to true if both the input object and the evaluated object are equal (strong equals).
 
 **Usage**
 <pre>
-P.strongEqualTo
+P.strongEqualTo(&lt;object to check&gt;)
 </pre>
+
+* **object to check** - object to check against for equality.
+* **return** - a new predicate instance.
 
 **Examples**
 
@@ -251,4 +257,26 @@ F([1, true, "1", false])
 	.filter(P.strongEqualTo(1))
 	.toArray()
 // Output is [1]
+```
+
+## P.instanceOf()
+`creates new predicate`
+
+Creates a new predicate which evaluates to true if the evaluated objects are an instance of the input type.
+
+**Usage**
+<pre>
+P.instanceOf(&lt;type;gt&)
+</pre>
+
+* **type** - the type to check against.
+* **return** - a new predicate instance.
+
+**Examples**
+
+```JavaScript
+F([new p("John"), 1, 2, new p("Colin"), 3])
+      .filter(P.instanceOf(p))
+      .toArray()
+// Output is { name: "John" }, { name: "Colin" }
 ```
