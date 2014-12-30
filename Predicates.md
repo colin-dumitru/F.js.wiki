@@ -275,6 +275,10 @@ P.instanceOf(&lt;type;gt&)
 **Examples**
 
 ```JavaScript
+var p = function(name) {
+      this.name = name;
+    }
+
 F([new p("John"), 1, 2, new p("Colin"), 3])
       .filter(P.instanceOf(p))
       .toArray()
