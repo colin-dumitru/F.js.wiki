@@ -154,3 +154,32 @@ F([1, 2, null, 3, 4]).filter(
 // Output is [1, 2, 3, 4]
 ```
 
+## P.hasProperty()
+`creates new predicate`
+
+Creates a new predicate which evaluates to true if the input object has the given property. Nested properties can be passes as VARARGS.
+
+**Usage**
+<pre>
+P.hasProperty(&lt;property name;gt&...)
+</pre>
+
+* **property names** - a string representing the property name to check. If multiple strings are passed, then the predicate will drill-down one level for each property.
+
+**Examples**
+
+```JavaScript
+P.hasProperty("parent", "child")({
+	parent: {
+		child: 1
+	}
+})
+// Output is true
+
+P.hasProperty("parent", "child")({
+	parent: {
+		uncle: 1
+	}
+})
+// Output is false
+```
