@@ -161,7 +161,7 @@ Creates a new predicate which evaluates to true if the input object has the give
 
 **Usage**
 <pre>
-P.hasProperty(&lt;property name;gt&...)
+P.hasProperty(&lt;property name&gt;...)
 </pre>
 
 * **property names** - a string representing the property name to check. If multiple strings are passed, then the predicate will drill-down one level for each property.
@@ -193,7 +193,7 @@ Creates a new predicate which evaluates to true if the evaluated object is insid
 
 **Usage**
 <pre>
-P.in(&lt;array;gt&)
+P.in(&lt;array&gt;)
 </pre>
 
 * **array** - the input array used to verify if an object is include inside.
@@ -266,7 +266,7 @@ Creates a new predicate which evaluates to true if the evaluated objects are an 
 
 **Usage**
 <pre>
-P.instanceOf(&lt;type;gt&)
+P.instanceOf(&lt;type&gt;)
 </pre>
 
 * **type** - the type to check against.
@@ -292,7 +292,7 @@ Evaluates a predicate on a nested-property of each evaluated objects.
 
 **Usage**
 <pre>
-P.on(&lt;property;gt&..., &lt;pred;gt&)
+P.on(&lt;property&gt;..., &lt;pred&gt;)
 </pre>
 
 * **property** - a string value representing the property to extract. Can be repeated for nested properties.
