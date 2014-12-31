@@ -337,3 +337,25 @@ F([1, 2, 3, 4, 5])
 	.toArray()
 // Output is [1, 2]
 ```
+
+## P.limit()
+`cretes new predicate`
+
+Creates a new predicate which evaluates to true &lt;count - 1&gt; times, after which it will always evaluate to false.
+
+**Usage**
+<pre>
+P.limit(&lt;count;gt&)
+</pre>
+
+* **count** - the number of times to evaluate to true (minus 1).
+* **return** - a new predicate instance.
+
+**Examples**
+
+```JavaScript
+F([1, 2, 3, 4, 5])
+	.filter(P.limit(2))
+	.toArray()
+// Output is [1]
+```
