@@ -315,3 +315,25 @@ var people = [{
       .toArray();
 // Output is [{name: "Colin"}]
 ```
+
+## P.count()
+`cretes new predicate`
+
+Creates a new predicate which evaluates to true &lt;count&gt; times, after which it will always evaluate to false.
+
+**Usage**
+<pre>
+P.count(&lt;count;gt&)
+</pre>
+
+* **count** - the number of times to evaluate to true.
+* **return** - a new predicate instance.
+
+**Examples**
+
+```JavaScript
+F([1, 2, 3, 4, 5])
+	.filter(P.count(2))
+	.toArray()
+// Output is [1, 2]
+```
