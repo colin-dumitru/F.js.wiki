@@ -341,7 +341,7 @@ F(["John", "Mike", "Colin"]).fold((x, y) => x + " " + y, "My brothers are:")
 ## Iterable.foreach()
 `eager`
 
-Applied the given callback on all elements of the input iterable.
+Applies the given callback on all elements of the input iterable.
 
 **Usage**
 <pre>
@@ -361,6 +361,41 @@ F([1, 2, 3, 4]).foreach(function(elem) {
 	sum += elem;
 	count++;
 })
+console.log(sum / count);
+// Output is 2.5
+```
+
+## Iterable.each()
+`lazy`
+
+Applies the given callback on all elements of the input iterable. Unlike `foreach`, this method evaluates lazily. This means you can chain multiple `each` invocations, and that it works on streams. 
+
+The same input value is passed along the chain.
+
+**Usage**
+<pre>
+F(...).each(&lt;callback&gt;)
+</pre>
+
+* **callback** - the unary function which will be called for every element of the iterable. 
+* **return** - a new chainable iterable.
+  
+**Examples**
+
+```JavaScript
+var sum = 0,
+	count = 0;
+
+F([1, 2, 3, 4])
+	.each(function(elem) {
+		sum += elem;
+		return "Whatever you want";
+	})
+	.each(function(elem) {
+		count++;
+	})
+	.toArray();
+	
 console.log(sum / count);
 // Output is 2.5
 ```
