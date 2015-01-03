@@ -1,1 +1,47 @@
-Welcome to the F.js wiki!
+# Welcome to the F.js!
+
+At it's core, F.js is just another functional library which works with most JavaScript collection types. So you can transform, filter, reduce, zip and generally manipulate collections. We call these types of objects "Iterables", and they can be created using the `F(...)` method. Just pass any native array-type object:
+
+```JavaScript
+F([1,2,3,4])
+```
+
+And that's it! Well, it's not that exciting, so let's add some functional calls:
+```JavaScript
+F([1,2,3,4])
+	.filter(function(x) { return x > 1})
+	.map(function(x) { return x * 2})
+	.fold(function(l, r) { return l + r})
+// output is 18
+```
+
+!**Note** - one important thing to remember with F.js is that *some* calls are lazily evaluated. This means that a statement like `map` or `filter` will not get evaluated until there's an eager method at the end. That's why you see some functional methods are marked as `lazy` and some with `eager`. 
+
+You can combine an unlimited number of lazy operations, but there can only be a single eager operation in an iterable chain.
+
+Check out the complete list of functional methods at [this wiki page](https://github.com/colin-dumitru/F.js/wiki/Functional).
+
+### Predicates
+
+F.js also provides a way to combine or manipulate predicates (which are nothing more than unary functions that return a boolean value).
+
+You can combine predicates into `and` statements:
+
+```JavaScript
+P.and(
+	function(x) { return x > 0 },
+	function(x) { return x % 2 == 0 }
+)
+
+`or` statements
+
+```JavaScript
+P.or(
+	function(x) { return x.startsWith("http") },
+	P.isNull
+)
+```
+
+Negate them with `P.not`, add a count limit with `P.count` and many other helper functions. 
+
+Check out the full list complete with examples at [this wiki page](https://github.com/colin-dumitru/F.js/wiki/Predicates)
