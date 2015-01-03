@@ -32,8 +32,9 @@ P.and(
 	function(x) { return x > 0 },
 	function(x) { return x % 2 == 0 }
 )
+```
 
-`or` statements
+`or` statements:
 
 ```JavaScript
 P.or(
