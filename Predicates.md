@@ -115,9 +115,9 @@ F([1, 2, 3, 4]).filter(
 ## P.isNull
 `static`
 
-Static predicate which evaluates to true IFF the input parameter is `null` or `undefined`. 
+Static predicate which evaluates to true IFF the input parameter is `null`. 
 
-*Note:* the weak equality operator is used (`==`).
+*Note:* the strong equality operator is used (`===`).
 
 **Usage**
 <pre>
@@ -136,9 +136,9 @@ F([1, 2, null, 3, 4]).filter(
 ## P.notNull
 `static`
 
-Static predicate which evaluates to true IFF the input parameter is *not* `null` or `undefined`. 
+Static predicate which evaluates to true IFF the input parameter is *not* `null`. 
 
-*Note:* the weak unquality operator is used (`!=`).
+*Note:* the strong inequality operator is used (`!==`).
 
 **Usage**
 <pre>
