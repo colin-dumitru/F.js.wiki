@@ -1,3 +1,195 @@
+Make sure you have first read through the basic overview of [F.js](https://github.com/colin-dumitru/F.js/wiki)
+
+## F.stream()
+
+Creates a new empty stream. The instance value will be set on the `F.lastStream` static property for easier method chaining.
+
+**Usage**
+<pre>
+F.stream()
+</pre>
+
+* **return** - a new stream instance.
+  
+**Examples**
+
+```JavaScript
+F.stream()
+	.then(console.log.bind(console))
+
+F.lastStream.pushAll([1, 2, 3]);
+```
+
+## F.eventStream()
+
+Creates a new stream which pushes values received from an event handler. The input object on which to attach the event handler must either have an `addEventListener` method (regular DOM objects), or an `on` method (jQuery objects). The input events are dirrectly passed down the filter chain.
+
+**Usage**
+<pre>
+F.addEventListener(&lt;object&gt;, &lt;event name&gt;)
+</pre>
+
+* **object** - the object on which to attach the event handler. Must either have an `addEventListener` method , or an `on` method (jQuery objects)
+* **event name** - the event name which will be passed to the attach method.
+* **return** - a new stream instance.
+  
+**Examples**
+
+```JavaScript
+F.eventStream(document, "mousemove")
+	.then(console.log.bind(console))
+```
+
+## Stream.then()
+
+Attaches a new callback which will get called when an event is pushed into the stream.
+
+**Usage**
+<pre>
+F.then(&lt;callback&gt)
+</pre>
+
+* **callback** - the callback which will get called on new values.
+* **return** - the same stream instance.
+  
+**Examples**
+
+```JavaScript
+F.stream()
+	.then(console.log.bind(console))
+	.then(alert.bind(window))
+
+F.lastStream.pushAll([1, 2, 3, 4]);
+```
+
+## Stream.done()
+
+Attaches a new callback which will get called when the stream is stoped and will no longer send values.
+
+**Usage**
+<pre>
+F.done(&lt;callback&gt)
+</pre>
+
+* **callback** - the callback which will get called when the stream is stopped.
+* **return** - the same stream instance.
+  
+**Examples**
+
+```JavaScript
+F.stream()
+	.then(console.log.bind(console))
+	.done(function() {
+		console.log("Stream is done");
+	})
+
+F.lastStream.pushAll([1, 2, 3, 4]);
+F.lastStream.stop();
+```
+
+## Stream.push()
+
+Pushes a new value to the stream. All event listeners attached with the `then` method will get fired in the order in which they were attached. If the stream is stopped, then the values will be ignored.
+
+**Usage**
+<pre>
+F.push(&lt;value&gt)
+</pre>
+
+* **value** - the value which will get pushed into the stream.
+* **return** - the same stream instance.
+  
+**Examples**
+
+```JavaScript
+F.stream()
+	.then(console.log.bind(console));
+
+F.lastStream.push(1);
+F.lastStream.push("Hello");
+F.lastStream.stop();
+F.lastStream.push("Value is ignored");
+```
+
+## Stream.pushAll()
+
+Pushes all values from the input array. The `then` callback will get called with each value in the array.
+
+**Usage**
+<pre>
+F.pushAll(&lt;values&gt)
+</pre>
+
+* **values** - an array of values which will get pushed.
+* **return** - the same stream instance.
+  
+**Examples**
+
+```JavaScript
+F.stream()
+	.then(console.log.bind(console));
+
+F.lastStream.pushAll([1, "Hello", "World"])
+```
+
+## Stream.next()
+
+Returns the last value which was pushed inside the stream. An object with two properties is returned: 
+* `value` - the last value which was pushed to the stream (or `undefined` is the stream is stopped or no values have been pushed).
+* `done` - if the stream has been stopped and no more values will be pushed.
+
+**Usage**
+<pre>
+F.next()
+</pre>
+
+* **return** - the last value which was pushed inside the stream.
+  
+**Examples**
+
+```JavaScript
+var stream = F.stream();
+
+stream.pushAll([1, "Hello", "World"])
+console.log(stream.next().value); //output is "World"
+
+stream.push("Bye Bye");
+console.log(stream.next().value); //output is "Bye Bye"
+
+stream.stop();
+console.log(stream.next().value); //output is "undefined"
+console.log(stream.next().done); //output is true
+
+```
+
+## Stream.stop()
+
+Stops the stream. All subsequent calls to `push` and `pushAll` will be ignored. All `done` handlers will get fired in the order in which they were registered.
+
+**Usage**
+<pre>
+F.done()
+</pre>
+
+* **return** - the same stream instance.
+  
+**Examples**
+
+```JavaScript
+var stream = F.stream();
+
+stream
+	.then(console.log.bind(console))
+	.done(function() {
+		console.log("Done was called");
+	});
+
+stream.pushAll([1, "Hello", "World"]);
+stream.stop();
+
+```
+
+
 ## Iterable.feedStream()
 `lazy`
 
