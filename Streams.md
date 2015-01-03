@@ -218,3 +218,39 @@ F(logStream)
 	.each(console.log.bind(console))
 	.pullStream(logStream);
 ```
+
+## Iterable.pullStream()
+`eager`
+
+Pulls values from a stream down the iterable chain when a new value is pushed.
+
+As some F.js methods are lazy (such as `map` or `filter`) values need to be pulled by an eager method at the end of a chain for the lazy methods to be evaluated. The `pullStream` method "pulls" a value each time an stream is resolved.
+
+This method returns a promise which is resolved when the stream is stopped. The value passed to the promise is an array with all the values pushed to the stream.
+
+**Usage**
+<pre>
+F(...).pullStream(&lt;stream&gt; [, &lt;predicate&gt;])
+</pre>
+
+* **stream** - stream from where to pull values from.
+* **pred** - Optional predicate which will stop the stream when it evaluates to false.
+* **return** - a new promise which is resolved when the input stream is stopped.
+  
+**Examples**
+
+```JavaScript
+var logStream = F.stream();
+
+F(logStream)
+	.map(function(x) {
+		return "Hi " + x;
+	})
+	.pullStream(logStream, P.limit(2))
+	.then(function(values) {
+		console.log(values.join(", "));
+	});
+
+logStream.push("Jim");
+logStream.push("Kim");
+```
