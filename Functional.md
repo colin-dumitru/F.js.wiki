@@ -63,6 +63,25 @@ F(gen()).toArray();
 // Output is [1, 2, 3]
 ```
 
+## Iterable.toMap()
+`eager`
+
+Converts a list of pairs to a map (regular JavaScript object) where the key is the first element of the pair and the value is the second element of the pair.
+
+**Usage**
+<pre>
+F(...).toMap()
+</pre>
+
+* **return** - the list of pairs converted to a plain object.
+  
+**Examples**
+
+```JavaScript
+F([["A", 1], ["B", 2]]).toMap();
+// Output is {A:1, B:2}
+```
+
 ## Iterable.concat()
 `lazy`
 
@@ -82,25 +101,6 @@ F(...).concat(&lt;iterable&gt;...)
 F([1, 2, 3]).concat([4,5]).concat(F([6,7,8]), [9, 10]).toArray();
 // Output is [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
-```
-
-## Iterable.toMap()
-`eager`
-
-Converts a list of pairs to a map (regular JavaScript object) where the key is the first element of the pair and the value is the second element of the pair.
-
-**Usage**
-<pre>
-F(...).toMap()
-</pre>
-
-* **return** - the list of pairs converted to a plain object.
-  
-**Examples**
-
-```JavaScript
-F([["A", 1], ["B", 2]]).toMap();
-// Output is {A:1, B:2}
 ```
 
 ## Iterable.map()
