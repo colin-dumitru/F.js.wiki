@@ -34,4 +34,15 @@
 * [P.count](https://github.com/colin-dumitru/F.js/wiki/Predicates#pcount)
 * [P.limit](https://github.com/colin-dumitru/F.js/wiki/Predicates#plimit)
 * [P.in](https://github.com/colin-dumitru/F.js/wiki/Predicates#pin)
+
 ## Streams
+* [F.stream](https://github.com/colin-dumitru/F.js/wiki/Streams#fstream)
+* [F.eventStream](https://github.com/colin-dumitru/F.js/wiki/Streams#feventstream)
+* [Stream.then](https://github.com/colin-dumitru/F.js/wiki/Streams#streamthen)
+* [Stream.done](https://github.com/colin-dumitru/F.js/wiki/Streams#streamdone)
+* [Stream.push](https://github.com/colin-dumitru/F.js/wiki/Streams#streampush)
+* [Stream.pushAll](https://github.com/colin-dumitru/F.js/wiki/Streams#streampushall)
+* [Stream.next](https://github.com/colin-dumitru/F.js/wiki/Streams#streamnext)
+* [Stream.stop](https://github.com/colin-dumitru/F.js/wiki/Streams#streamstop)
+* [Iterable.feedStream](https://github.com/colin-dumitru/F.js/wiki/Streams#iterablefeedstream)
+* [Iterable.pullStream](https://github.com/colin-dumitru/F.js/wiki/Streams#iterablepullstream)
