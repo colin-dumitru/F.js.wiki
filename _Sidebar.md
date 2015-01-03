@@ -16,5 +16,22 @@
 * [Iterable.foreach](https://github.com/colin-dumitru/F.js/wiki/Functional#iterableforeach)
 * [Iterable.each](https://github.com/colin-dumitru/F.js/wiki/Functional#iterableeach)
 * [Iterable.reverse](https://github.com/colin-dumitru/F.js/wiki/Functional#iterablereverse)
+
 ## Predicates
+* [P.and](https://github.com/colin-dumitru/F.js/wiki/Predicates#pand)
+* [P.or](https://github.com/colin-dumitru/F.js/wiki/Predicates#por)
+* [P.not](https://github.com/colin-dumitru/F.js/wiki/Predicates#pnot)
+* [P.alwaysTrue](https://github.com/colin-dumitru/F.js/wiki/Predicates#palwaysTrue)
+* [P.alwaysFalse](https://github.com/colin-dumitru/F.js/wiki/Predicates#palwaysFalse)
+* [P.isNull](https://github.com/colin-dumitru/F.js/wiki/Predicates#pisnull)
+* [P.notNull](https://github.com/colin-dumitru/F.js/wiki/Predicates#pnotnull)
+* [P.hasProperty](https://github.com/colin-dumitru/F.js/wiki/Predicates#phasproperty)
+* [P.in](https://github.com/colin-dumitru/F.js/wiki/Predicates#pin)
+* [P.equalTo](https://github.com/colin-dumitru/F.js/wiki/Predicates#pequalto)
+* [P.strongEqualTo](https://github.com/colin-dumitru/F.js/wiki/Predicates#pstrongequalto)
+* [P.instanceOf](https://github.com/colin-dumitru/F.js/wiki/Predicates#pinstanceof)
+* [P.on](https://github.com/colin-dumitru/F.js/wiki/Predicates#pon)
+* [P.count](https://github.com/colin-dumitru/F.js/wiki/Predicates#pcount)
+* [P.limit](https://github.com/colin-dumitru/F.js/wiki/Predicates#plimit)
+* [P.in](https://github.com/colin-dumitru/F.js/wiki/Predicates#pin)
 ## Streams
