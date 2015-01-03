@@ -94,3 +94,14 @@ F(logStream)
 ```
 
 Will never get evaluated, as there's nothing pulling at the end of the iterable chain. That's why we use the `pullStream` method. Each time a value is pushed into the stream, we "pull" at the other end so the input value gets to go through the iterable chain.
+
+The library also provides some predefined streams, such as the `eventStream` which bind an event listener on the input object and pushes all received events.
+
+```JavaScript
+F(F.eventStream(document, "keydown"))
+	.property("keyCode")
+	.each(console.log.bind(console))
+	.pullStream(F.lastStream)
+```
+
+For other examples on streams, visit the [dedicated wiki page](https://github.com/colin-dumitru/F.js/wiki/Streams)
