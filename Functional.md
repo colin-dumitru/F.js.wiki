@@ -288,6 +288,7 @@ F([1, 2, 3, 4, 5]).drop(2).toArray()
 ```
 
 ## Iterable.take()
+`lazy`
 
 Takes only the first &lt;count&gt; non-filtered elements from the iterable chain. The chain will be stopped (including the input stream)
 when the limit is reached. 
@@ -298,7 +299,7 @@ F(...).take(&lt;count&gt;)
 </pre>
 
 * **count** - the number of values to take.
-* **return** - a new stream instance.
+* **return** - a new iterable instance.
   
 **Examples**
 
