@@ -287,6 +287,29 @@ F([1, 2, 3, 4, 5]).drop(2).toArray()
 // Output is [3, 4, 5]
 ```
 
+## Iterable.take()
+
+Takes only the first &lt;count&gt; non-filtered elements from the iterable chain. The chain will be stopped (including the input stream)
+when the limit is reached. 
+
+**Usage**
+<pre>
+F(...).take(&lt;count&gt;)
+</pre>
+
+* **count** - the number of values to take.
+* **return** - a new stream instance.
+  
+**Examples**
+
+```JavaScript
+F(F.eventStream(document, "keydown"))
+	.property("keyCode")
+	.log()
+	.take(5)
+	.pullStream(F.lastStream)
+```
+
 ## Iterable.dropWhile()
 `lazy`
 
