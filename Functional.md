@@ -418,3 +418,30 @@ F(...).reverse()
 F([1, 2, 3, 4]).reverse().toArray();
 // Output is 2.5
 ```
+
+## F.log()
+`lazy`
+
+Logs all input values to the console.
+
+**Usage**
+<pre>
+F(...).log()
+</pre>
+
+* **return** - a new stream instance.
+  
+**Examples**
+
+```JavaScript
+F([1, 2, 3, 4])
+	.filter(function(x) {
+		return x % 2 == 0;
+	})
+	.log()
+	.fold(function(l, r) {
+		return l + r;
+	});
+
+// Output is 4, 8
+```
