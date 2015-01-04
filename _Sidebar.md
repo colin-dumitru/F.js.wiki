@@ -12,6 +12,7 @@
 * [Iterable.findIndex](https://github.com/colin-dumitru/F.js/wiki/Functional#iterablefindIndex)
 * [Iterable.drop](https://github.com/colin-dumitru/F.js/wiki/Functional#iterabledrop)
 * [Iterable.dropWhile](https://github.com/colin-dumitru/F.js/wiki/Functional#iterabledropWhile)
+* [Iterable.take](https://github.com/colin-dumitru/F.js/wiki/Functional#iterabletake)
 * [Iterable.fold](https://github.com/colin-dumitru/F.js/wiki/Functional#iterablefold)
 * [Iterable.foreach](https://github.com/colin-dumitru/F.js/wiki/Functional#iterableforeach)
 * [Iterable.each](https://github.com/colin-dumitru/F.js/wiki/Functional#iterableeach)
