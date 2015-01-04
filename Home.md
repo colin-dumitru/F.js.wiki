@@ -100,7 +100,7 @@ The library also provides some predefined streams, such as the `eventStream` whi
 ```JavaScript
 F(F.eventStream(document, "keydown"))
 	.property("keyCode")
-	.each(console.log.bind(console))
+	.log()
 	.pullStream(F.lastStream)
 ```
 
