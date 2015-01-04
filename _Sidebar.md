@@ -16,6 +16,7 @@
 * [Iterable.foreach](https://github.com/colin-dumitru/F.js/wiki/Functional#iterableforeach)
 * [Iterable.each](https://github.com/colin-dumitru/F.js/wiki/Functional#iterableeach)
 * [Iterable.reverse](https://github.com/colin-dumitru/F.js/wiki/Functional#iterablereverse)
+* [Iterable.log](https://github.com/colin-dumitru/F.js/wiki/Functional#iterablelog)
 
 ## Predicates
 * [P.and](https://github.com/colin-dumitru/F.js/wiki/Predicates#pand)
