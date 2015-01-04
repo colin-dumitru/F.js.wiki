@@ -108,6 +108,35 @@ F(stream)
 // Output [ "Colin" ]
 ```
 
+## F.timerStream()
+
+Creates a new stream which pushes a constant value once, after a set period of time. 
+The stream is stopped after the value is pushed. You can also stop a stream before the timeout expires.
+
+**Usage**
+<pre>
+F.timerStream(&lt;value&gt;, &lt;interval&gt;)
+</pre>
+
+* **value** - the constant value to push through the stream.
+* **interval** - the delay in milliseconds before pushing the value. The stream can be canceled before the value is pushed.
+* **return** - a new stream instance.
+  
+**Examples**
+
+```JavaScript
+var stream = F.timerStream("Colin", 10);
+
+F(stream)
+	.drop(1)
+	.pullStream(stream)
+	.then(function(values) {
+		console.log(values);
+	});
+
+// Output [ ] (Empty array)
+```
+
 ## Stream.then()
 
 Attaches a new callback which will get called when an event is pushed into the stream.
