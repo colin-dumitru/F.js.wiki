@@ -46,7 +46,7 @@ Creates a new multiplexing stream, which combines one or more streams.
 
 **Usage**
 <pre>
-F(...).multiplexStream(&lt;stream&gt;...)
+F.multiplexStream(&lt;stream&gt;...)
 </pre>
 
 * **stream** - the streams to multiplex. Can either be an array of streams or passed as varargs.
@@ -78,6 +78,34 @@ s3.push(4);
 s3.push(5);
 
 // Output is 4, 8
+```
+
+## F.intervalStream()
+
+Creates a new stream which pushes a constant value at a set period of time.
+
+**Usage**
+<pre>
+F.intervalStream(&lt;value&gt;, &lt;interval&gt;)
+</pre>
+
+* **value** - the constant value to push through the stream.
+* **interval** - how often should the value get pushed (in milliseconds).
+* **return** - a new stream instance.
+  
+**Examples**
+
+```JavaScript
+var stream = F.intervalStream("Colin", 10);
+
+F(stream)
+	.drop(2)
+	.pullStream(stream, P.limit(3))
+	.then(function(values) {
+		console.log(values);
+	});
+
+// Output [ "Colin" ]
 ```
 
 ## Stream.then()
