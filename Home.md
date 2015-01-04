@@ -75,7 +75,7 @@ var logStream = F.stream();
 F(logStream)
 	.map(function(x) { return x * 2})
 	.filter(function(x) { return x < 5})
-	.each(function(x) { console.log(x) })
+	.log()
 	.pullStream(logStream);
 
 // Push values to the stream
@@ -90,7 +90,7 @@ Remember that all iterable chains are *lazily evaluated*. This means that withou
 
 ```JavaScript
 F(logStream)
-	.each(console.log.bind(console))
+	.map(function(x) { return x * 2})
 ```
 
 Will never get evaluated, as there's nothing pulling at the end of the iterable chain. That's why we use the `pullStream` method. Each time a value is pushed into the stream, we "pull" at the other end so the input value gets to go through the iterable chain.
