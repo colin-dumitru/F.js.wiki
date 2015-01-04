@@ -40,6 +40,46 @@ F.eventStream(document, "mousemove")
 	.then(console.log.bind(console))
 ```
 
+## F.multiplexStream()
+
+Creates a new multiplexing stream, which combines one or more streams.
+
+**Usage**
+<pre>
+F(...).multiplexStream(&lt;stream&gt;...)
+</pre>
+
+* **stream** - the streams to multiplex. Can either be an array of streams or passed as varargs.
+* **return** - a new stream instance.
+  
+**Examples**
+
+```JavaScript
+var s1 = F.stream(),
+	s2 = F.stream(),
+	s3 = F.stream(),
+
+	multiplex = F.multiplexStream(s1, s2, s3);
+
+F(multiplex)
+	.filter(function(val) {
+		return val % 2 == 0;
+	})
+	.map(function(val) {
+		return val * 2;
+	})
+	.each(console.log.bind(console))
+	.pullStream(multiplex);
+
+s3.push(1);
+s2.push(2);
+s1.push(3);
+s3.push(4);
+s3.push(5);
+
+// Output is 4, 8
+```
+
 ## Stream.then()
 
 Attaches a new callback which will get called when an event is pushed into the stream.
