@@ -40,6 +40,7 @@
 * [F.stream](https://github.com/colin-dumitru/F.js/wiki/Streams#fstream)
 * [F.eventStream](https://github.com/colin-dumitru/F.js/wiki/Streams#feventstream)
 * [F.multiplexStream](https://github.com/colin-dumitru/F.js/wiki/Streams#fmultiplexstream)
+* [F.intervalStream](https://github.com/colin-dumitru/F.js/wiki/Streams#fintervalstream)
 * [Stream.then](https://github.com/colin-dumitru/F.js/wiki/Streams#streamthen)
 * [Stream.done](https://github.com/colin-dumitru/F.js/wiki/Streams#streamdone)
 * [Stream.push](https://github.com/colin-dumitru/F.js/wiki/Streams#streampush)
