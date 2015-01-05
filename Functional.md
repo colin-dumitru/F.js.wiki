@@ -334,6 +334,26 @@ F(["John", "Mike", "Colin"]).dropWhile(x => x.length < 10).toArray()
 // Output is []
 ```
 
+## Iterable.takeWhile()
+`lazy`
+
+Takes elements from the beginning of an iterable until the given predicate is no longer satisfied.
+
+**Usage**
+<pre>
+F(...).takeWhile(&lt;predicate&gt;)
+</pre>
+
+* **predicate** - the predicate used to match elements.
+* **return** - a new lazy iterable instance.
+  
+**Examples**
+
+```JavaScript
+F([2, 4, 1, 4, 5]).takeWhile(x => x % 2 == 0).toArray()
+// Output is [2, 4]
+```
+
 ## Iterable.fold()
 `eager`
 
