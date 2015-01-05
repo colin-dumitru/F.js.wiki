@@ -31,11 +31,12 @@ buffered.next(); //output is undefined
 
 ## F.eventStream()
 
-Creates a new stream which pushes values received from an event handler. The input object on which to attach the event handler must either have an `addEventListener` method (regular DOM objects), or an `on` method (jQuery objects). The input events are dirrectly passed down the filter chain.
+Creates a new stream which pushes values received from an event handler. The input object on which to attach the event handler must either have an `addEventListener` method (regular DOM objects), or an `on` method (jQuery objects). The input events are directly passed down the filter chain.
 
 **Usage**
 <pre>
-F.addEventListener(&lt;object&gt;, &lt;event name&gt;)
+F.eventStream(&lt;object&gt;, &lt;event name&gt;)
+F.estream(&lt;object&gt;, &lt;event name&gt;)
 </pre>
 
 * **object** - the object on which to attach the event handler. Must either have an `addEventListener` method , or an `on` method (jQuery objects)
@@ -56,6 +57,7 @@ Creates a new multiplexing stream, which combines one or more streams.
 **Usage**
 <pre>
 F.multiplexStream(&lt;stream&gt;...)
+F.mplex(&lt;stream&gt;...)
 </pre>
 
 * **stream** - the streams to multiplex. Can either be an array of streams or passed as varargs.
