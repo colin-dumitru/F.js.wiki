@@ -6,9 +6,10 @@ Creates a new empty stream. The instance value will be set on the `F.lastStream`
 
 **Usage**
 <pre>
-F.stream()
+F.stream(&lt;buffer size&gt;)
 </pre>
 
+* **buffer size** - (optional) the size of the internal buffer. When the `next` method is called on a buffer, a value is consumed from the buffer. Defaults to 1 if no argument is passed.
 * **return** - a new stream instance.
   
 **Examples**
@@ -18,6 +19,14 @@ F.stream()
 	.then(console.log.bind(console))
 
 F.lastStream.pushAll([1, 2, 3]);
+
+var buffered = F.stream(2);
+
+buffered.pushAll([1, 2, 3]);
+
+buffered.next(); //output is 2
+buffered.next(); //output is 3
+buffered.next(); //output is undefined
 ```
 
 ## F.eventStream()
@@ -188,6 +197,8 @@ F.lastStream.stop();
 
 Pushes a new value to the stream. All event listeners attached with the `then` method will get fired in the order in which they were attached. If the stream is stopped, then the values will be ignored.
 
+If the internal buffer is full, then the first value from the buffer is discarded before pushing the new value.
+
 **Usage**
 <pre>
 F.push(&lt;value&gt)
@@ -231,7 +242,7 @@ F.lastStream.pushAll([1, "Hello", "World"])
 
 ## Stream.next()
 
-Returns the last value which was pushed inside the stream. An object with two properties is returned: 
+Consumes a value from the internal buffer.
 * `value` - the last value which was pushed to the stream (or `undefined` is the stream is stopped or no values have been pushed).
 * `done` - if the stream has been stopped and no more values will be pushed.
 
