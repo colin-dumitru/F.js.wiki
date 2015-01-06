@@ -557,3 +557,24 @@ F([
 ]).property("name", "length").toArray()
 // Output is [5, 4, 4]
 ```
+
+## Iterable.unique()
+`lazy`
+
+Filters elements which are not unqiue (were previously pushed through the iterable chain).
+
+**Usage**
+<pre>
+F(...).unique();
+</pre>
+
+* **return** - a new lazy iterable instance.
+  
+**Examples**
+
+```JavaScript
+F([1, 2, 3, 1, 1, 4, 5, 2])
+      .unique()
+      .toArray()
+// Output is [1, 2, 3, 4, 5]
+```
