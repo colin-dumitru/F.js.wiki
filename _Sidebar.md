@@ -23,6 +23,8 @@
 * [Iterable.values](https://github.com/colin-dumitru/F.js/wiki/Functional#iterablevalues)
 * [Iterable.property](https://github.com/colin-dumitru/F.js/wiki/Functional#iterableproperty)
 * [Iterable.unique](https://github.com/colin-dumitru/F.js/wiki/Functional#iterableunique)
+* [Iterable.all](https://github.com/colin-dumitru/F.js/wiki/Functional#iterableall)
+* [Iterable.some](https://github.com/colin-dumitru/F.js/wiki/Functional#iterablesome)
 
 ## Predicates
 * [P.and](https://github.com/colin-dumitru/F.js/wiki/Predicates#pand)
