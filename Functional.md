@@ -578,3 +578,31 @@ F([1, 2, 3, 1, 1, 4, 5, 2])
       .toArray()
 // Output is [1, 2, 3, 4, 5]
 ```
+
+## Iterable.all()
+`eager`
+
+Evaluates a predicate on all elements of the iterable chain, and returns true if ALL elements evaluate to true. The predicate will evaluate until the first non-matching value.
+
+**Usage**
+<pre>
+F(...).all(&lt;predicate&gt;);
+</pre>
+
+* **predicate** - the predicate used to check all values of the iterable chain.
+* **return** - a new lazy iterable instance.
+  
+**Examples**
+
+```JavaScript
+F([1, 3, 5])
+	.all(function(val) {
+		return val % 2 == 1;
+	});
+
+F([1, 2, 3, 5])
+	.all(function(val) {
+		return val % 2 == 1;
+	});
+// Output is false
+```
