@@ -489,3 +489,71 @@ F([1, 2, 3, 4])
 
 // Output is 4, 8
 ```
+
+## Iterable.keys()
+`lazy`
+
+Maps a pair to the first value in the pair. 
+
+**Usage**
+<pre>
+F(...).keys()
+</pre>
+
+* **return** - a new lazy iterable instance.
+  
+**Examples**
+
+```JavaScript
+F({
+	"name": "Dumitru",
+	"surname": "Colin"
+}).keys().toArray()
+// Output is ["name", "surname"]
+```
+
+## Iterable.values()
+`lazy`
+
+Maps a pair to the second value in the pair.
+
+**Usage**
+<pre>
+F(...).values()
+</pre>
+
+* **return** - a new lazy iterable instance.
+  
+**Examples**
+
+```JavaScript
+F({
+	"name": "Dumitru",
+	"surname": "Colin"
+}).values().toArray()
+// Output is ["Dumitru", "Colin"]
+```
+
+## Iterable.property()
+`lazy`
+
+Naps an input value to a nested property. The method is variadic, and you can give multiple properties as varargs.
+
+**Usage**
+<pre>
+F(...).property(&lt;property name&gt;...)
+</pre>
+
+* **property name** * - the name of the propertie(s) to drill down into. Can be repeated for nested properties.
+* **return** - a new lazy iterable instance.
+  
+**Examples**
+
+```JavaScript
+F([
+	{"name": "Colin"},
+	{"name": "Dave"},
+	{"name": "Jake"}
+]).property("name", "length").toArray()
+// Output is [5, 4, 4]
+```
