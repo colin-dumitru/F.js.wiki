@@ -636,3 +636,32 @@ F([1, 3, 5])
 	});
 // Output is false
 ```
+
+## Iterable.none()
+`eager`
+
+Evaluates a predicate on all elements of the chain, and returns true if NO elements evaluate to true.  An empty iterable evaluates to true.
+
+**Usage**
+<pre>
+F(...).none(&lt;pred&gt;);
+</pre>
+
+* **pred** - the predicate used to check all values of the iterable chain.
+* **return** - a new lazy iterable instance.
+  
+**Examples**
+
+```JavaScript
+F([1, 3, 5])
+	.none(function(val) {
+		return val % 2 == 0;
+	});
+// Output is true
+
+F([1, 2, 5])
+	.all(function(val) {
+		return val % 2 == 0;
+	});
+// Output is false
+```
