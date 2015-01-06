@@ -1,5 +1,6 @@
 ## [Intro](https://github.com/colin-dumitru/F.js/wiki)
 ## Functional
+* [Basic Usage](https://github.com/colin-dumitru/F.js/wiki/Functional#basic-usage)
 * [Iterable.toArray](https://github.com/colin-dumitru/F.js/wiki/Functional#iterabletoarray)
 * [Iterable.toMap](https://github.com/colin-dumitru/F.js/wiki/Functional#iterabletomap)
 * [Iterable.concat](https://github.com/colin-dumitru/F.js/wiki/Functional#iterableconcat)
