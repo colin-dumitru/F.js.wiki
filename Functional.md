@@ -12,6 +12,8 @@ Where &lt;collection&gt; can be one of these types:
 * ES6 generators
 * HTMLCollections
 * Any indexable collection which has a *length* property
+* Plain JavaScript objects (values will be key-value pairs)
+* Unary functions which generate values. Return undefined when the chain should be stopped.
 
 Calling this method will return a *F.Iterable* instance, which can be used for chaining methods described below.
 
