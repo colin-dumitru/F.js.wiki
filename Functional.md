@@ -599,10 +599,40 @@ F([1, 3, 5])
 	.all(function(val) {
 		return val % 2 == 1;
 	});
+// Output is true
 
 F([1, 2, 3, 5])
 	.all(function(val) {
 		return val % 2 == 1;
+	});
+// Output is false
+```
+
+## Iterable.some()
+`eager`
+
+Evaluates a predicate on all elements of the chain, and returns true if ANY elements evaluate to true.  An empty iterable evaluates to false.
+
+**Usage**
+<pre>
+F(...).all(&lt;pred&gt;);
+</pre>
+
+* **pred** - the predicate used to check all values of the iterable chain.
+* **return** - a new lazy iterable instance.
+  
+**Examples**
+
+```JavaScript
+F([1, 2, 5])
+	.some(function(val) {
+		return val % 2 == 0;
+	});
+// Output is true
+
+F([1, 3, 5])
+	.all(function(val) {
+		return val % 2 == 0;
 	});
 // Output is false
 ```
