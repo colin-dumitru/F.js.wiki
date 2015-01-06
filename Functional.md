@@ -36,6 +36,12 @@ F(gen()).toArray();
 
 // HTML Collections
 F(document.getElementsByTagName("a")).toArray()
+
+// Objects
+F({name: "Dover", surname: "Colin"}).values().toArray()
+
+// Functions and ES6 Arrow Functions
+F(index => index < 5 ? 2 * index : undefined).toArray()
 ```
 
 ## Iterable.toArray()
