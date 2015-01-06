@@ -582,7 +582,7 @@ F([1, 2, 3, 1, 1, 4, 5, 2])
 ## Iterable.all()
 `eager`
 
-Evaluates a predicate on all elements of the iterable chain, and returns true if ALL elements evaluate to true. The predicate will evaluate until the first non-matching value.
+Evaluates a predicate on all elements of the iterable chain, and returns true if ALL elements evaluate to true. The predicate will evaluate until the first non-matching value. An empty iterable evaluates to true.
 
 **Usage**
 <pre>
