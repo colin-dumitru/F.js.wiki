@@ -673,3 +673,49 @@ F([1, 2, 5])
 	});
 // Output is false
 ```
+
+## Iterable.min()
+`eager`
+
+Returns the minimum value from an iterable.
+
+**Usage**
+<pre>
+F(...).min([&lt;less than function&gt;]);
+</pre>
+
+* **less than function** - (optional) binary function which return true if the first argument is less than the second argument.
+* **return** - a new lazy iterable instance.
+  
+**Examples**
+
+```JavaScript
+F(["John", "Colin", "Michael"])
+	.min(function(l, r) {
+		return l.length < r.length;
+	})
+// Output is "John"
+```
+
+## Iterable.max()
+`eager`
+
+Returns the maximum value from an iterable.
+
+**Usage**
+<pre>
+F(...).max([&lt;greater than function&gt;]);
+</pre>
+
+* **greater than function** - (optional) binary function which return true if the first argument is greater than the second argument.
+* **return** - a new lazy iterable instance.
+  
+**Examples**
+
+```JavaScript
+F(["John", "Colin", "Michael"])
+	.max(function(l, r) {
+		return l.length > r.length;
+	})
+// Output is "Michael"
+```
