@@ -27,6 +27,8 @@
 * [Iterable.all](https://github.com/colin-dumitru/F.js/wiki/Functional#iterableall)
 * [Iterable.some](https://github.com/colin-dumitru/F.js/wiki/Functional#iterablesome)
 * [Iterable.none](https://github.com/colin-dumitru/F.js/wiki/Functional#iterablenone)
+* [Iterable.min](https://github.com/colin-dumitru/F.js/wiki/Functional#iterablemin)
+* [Iterable.max](https://github.com/colin-dumitru/F.js/wiki/Functional#iterablemax)
 
 ## Predicates
 * [P.and](https://github.com/colin-dumitru/F.js/wiki/Predicates#pand)
