@@ -154,7 +154,7 @@ Attaches a new callback which will get called when an event is pushed into the s
 
 **Usage**
 <pre>
-F.then(&lt;callback&gt)
+F.then(&lt;callback&gt;)
 </pre>
 
 * **callback** - the callback which will get called on new values.
@@ -176,7 +176,7 @@ Attaches a new callback which will get called when the stream is stoped and will
 
 **Usage**
 <pre>
-F.done(&lt;callback&gt)
+F.done(&lt;callback&gt;)
 </pre>
 
 * **callback** - the callback which will get called when the stream is stopped.
@@ -203,7 +203,7 @@ If the internal buffer is full, then the first value from the buffer is discarde
 
 **Usage**
 <pre>
-F.push(&lt;value&gt)
+F.push(&lt;value&gt;)
 </pre>
 
 * **value** - the value which will get pushed into the stream.
@@ -227,7 +227,7 @@ Pushes all values from the input array. The `then` callback will get called with
 
 **Usage**
 <pre>
-F.pushAll(&lt;values&gt)
+F.pushAll(&lt;values&gt;)
 </pre>
 
 * **values** - an array of values which will get pushed.
