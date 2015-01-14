@@ -61,5 +61,6 @@
 * [Stream.pushAll](https://github.com/colin-dumitru/F.js/wiki/Streams#streampushall)
 * [Stream.next](https://github.com/colin-dumitru/F.js/wiki/Streams#streamnext)
 * [Stream.stop](https://github.com/colin-dumitru/F.js/wiki/Streams#streamstop)
+* [Stream.throttle](https://github.com/colin-dumitru/F.js/wiki/Streams#streamthrottle)
 * [Iterable.feedStream](https://github.com/colin-dumitru/F.js/wiki/Streams#iterablefeedstream)
 * [Iterable.pullStream](https://github.com/colin-dumitru/F.js/wiki/Streams#iterablepullstream)
