@@ -80,7 +80,7 @@ F(multiplex)
 		return val * 2;
 	})
 	.each(console.log.bind(console))
-	.pullStream(multiplex);
+	.pullStream();
 
 s3.push(1);
 s2.push(2);
@@ -107,11 +107,11 @@ F.intervalStream(&lt;value&gt;, &lt;interval&gt;)
 **Examples**
 
 ```JavaScript
-var stream = F.intervalStream("Colin", 10);
+var stream = F.intervalStream("Colin", 1000);
 
 F(stream)
 	.drop(2)
-	.pullStream(stream, P.limit(3))
+	.pullStream(P.limit(3))
 	.then(function(values) {
 		console.log(values);
 	});
@@ -140,7 +140,7 @@ var stream = F.timerStream("Colin", 10);
 
 F(stream)
 	.drop(1)
-	.pullStream(stream)
+	.pullStream()
 	.then(function(values) {
 		console.log(values);
 	});
@@ -322,28 +322,28 @@ var keyStream = F.eventStream(document, "keydown"),
 F(keyStream)
 	.property("keyCode")
 	.feedStream(logStream)
-	.pullStream(keyStream);
+	.pullStream();
 
 F(logStream)
 	.each(console.log.bind(console))
-	.pullStream(logStream);
+	.pullStream();
 ```
 
 ## Iterable.pullStream()
 `eager`
 
-Pulls values from a stream down the iterable chain when a new value is pushed.
+Pulls values from a stream down the iterable chain when a new value is pushed. By default, the stream passed initially to the `F(...)` method is pulled, but you can override this behaviour and pass any stream as input. As an example, you can have an ES6 generator as input which generates values when another value is pushed to the stream.
 
-As some F.js methods are lazy (such as `map` or `filter`) values need to be pulled by an eager method at the end of a chain for the lazy methods to be evaluated. The `pullStream` method "pulls" a value each time an stream is resolved.
+As some F.js methods are lazy (such as `map` or `filter`) values need to be pulled by an eager method at the end of a chain for the lazy methods to be evaluated. The `pullStream` method "pulls" a value each time a stream is resolved.
 
 This method returns a promise which is resolved when the stream is stopped. The value passed to the promise is an array with all the values pushed to the stream.
 
 **Usage**
 <pre>
-F(...).pullStream(&lt;stream&gt; [, &lt;predicate&gt;])
+F(...).pullStream([&lt;stream&gt;] [, &lt;predicate&gt;])
 </pre>
 
-* **stream** - stream from where to pull values from.
+* **stream** - Optional stream which signal when a value should be pulled from the iterable chain. By default, the top level stream is used which was passed initially to the `F(...)` method.
 * **pred** - Optional predicate which will stop the stream when it evaluates to false.
 * **return** - a new promise which is resolved when the input stream is stopped.
   
@@ -356,11 +356,26 @@ F(logStream)
 	.map(function(x) {
 		return "Hi " + x;
 	})
-	.pullStream(logStream, P.limit(2))
+	.pullStream(P.limit(2))
 	.then(function(values) {
 		console.log(values.join(", "));
 	});
 
 logStream.push("Jim");
 logStream.push("Kim");
+```
+
+```JavaScript
+function* fibonacci() {
+  let a = 0, b = 1;
+
+  while(true) {
+    yield a;
+    [a, b] = [b, a + b];
+  }
+}
+
+F(fibonacci())
+  .log()
+  .pullStream(F.intervalStream(12, 1000));
 ```
