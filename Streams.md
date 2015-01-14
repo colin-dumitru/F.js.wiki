@@ -324,6 +324,32 @@ stream.stop();
 
 ```
 
+## Stream.throttle()
+
+Limits the rate at which values can be pushed into a stream. The values are always pushed into a buffer, and when enough time passes between flushes, the stream sends the values to it's observers.
+
+**Usage**
+<pre>
+F.throttle(&lt;rate&gt;)
+</pre>
+
+* **rate** - the maximum rate in milliseconds in which a value can be pushed to a stream.
+* **return** - the same stream instance.
+  
+**Examples**
+
+```JavaScript
+F(F.eventStream(document, "keydown").throttle(1000))
+  .each(function(values) {
+    console.log("You pressed: " 
+      + F(values)
+          .property("keyCode")
+          .toArray()
+          .join(",")
+    );
+  })
+  .pullStream();
+```
 
 ## Iterable.feedStream()
 `lazy`
