@@ -221,6 +221,31 @@ F.lastStream.stop();
 F.lastStream.push("Value is ignored");
 ```
 
+## Stream.bindPush()
+
+Binds the `Stream.push` method on a stream instance. Shorthand for `stream.push.bind(stream)`.
+
+**Usage**
+<pre>
+F.bindPush()
+</pre>
+
+* **return** - a new function which, when called, will call the `push` method on the original stream object.
+  
+**Examples**
+
+```JavaScript
+var stream = F.stream(),
+	pushValue = stream.bindPush();
+
+F(stream)
+	.log()
+	.pullStream();
+
+pushValue("Hello");
+pushValue("There");
+```
+
 ## Stream.pushAll()
 
 Pushes all values from the input array. The `then` callback will get called with each value in the array.
