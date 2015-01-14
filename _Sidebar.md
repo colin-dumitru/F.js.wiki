@@ -57,6 +57,7 @@
 * [Stream.then](https://github.com/colin-dumitru/F.js/wiki/Streams#streamthen)
 * [Stream.done](https://github.com/colin-dumitru/F.js/wiki/Streams#streamdone)
 * [Stream.push](https://github.com/colin-dumitru/F.js/wiki/Streams#streampush)
+* [Stream.bindPush](https://github.com/colin-dumitru/F.js/wiki/Streams#streambindpush)
 * [Stream.pushAll](https://github.com/colin-dumitru/F.js/wiki/Streams#streampushall)
 * [Stream.next](https://github.com/colin-dumitru/F.js/wiki/Streams#streamnext)
 * [Stream.stop](https://github.com/colin-dumitru/F.js/wiki/Streams#streamstop)
