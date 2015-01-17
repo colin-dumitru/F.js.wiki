@@ -395,7 +395,7 @@ F(...).pullStream([&lt;stream&gt;] [, &lt;predicate&gt;])
 </pre>
 
 * **stream** - Optional stream which signal when a value should be pulled from the iterable chain. By default, the top level stream is used which was passed initially to the `F(...)` method.
-* **pred** - Optional predicate which will stop the stream when it evaluates to false.
+* **pred** - Optional predicate which will stop the iterable chain and resolve the returned promise. 
 * **return** - a new promise which is resolved when the input stream is stopped.
   
 **Examples**
